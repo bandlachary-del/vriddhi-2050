@@ -1,0 +1,71 @@
+name: Vriddhi GMB Autonomous Factory
+
+on:
+  schedule:
+    # Runs daily at 09:00 AM IST (03:30 UTC)
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+    inputs:
+      approve_live:
+        description: "Set to true to approve live WhatsApp dispatch (default false = SAFE_MODE)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  build-and-stage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout vriddhi-2050
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Generate GMB Preview Websites & Audit HTML
+        run: |
+          python3 scripts/batch_gmb_sites.py
+          python3 .claude/hooks/post_build_audit.py
+
+      - name: Dispatch Staged Queue to Activepieces
+        env:
+          SAFE_MODE: "true"
+          VRIDDHI_ALLOW_LIVE_OVERRIDE: "true"
+          ACTIVEPIECES_GMB_WEBHOOK: ${{ secrets.ACTIVEPIECES_GMB_WEBHOOK }}
+          VRIDDHI_PUBLIC_URL: ${{ vars.VRIDDHI_PUBLIC_URL || 'https://bandlachary-del.github.io/vriddhi-2050' }}
+        run: |
+          FLAGS="--public-base-url $VRIDDHI_PUBLIC_URL --target activepieces"
+          if [ -n "$ACTIVEPIECES_GMB_WEBHOOK" ]; then
+            FLAGS="$FLAGS --activepieces-webhook $ACTIVEPIECES_GMB_WEBHOOK"
+          fi
+          if [ "${{ github.event.inputs.approve_live }}" = "true" ]; then
+            FLAGS="$FLAGS --approve-live"
+          fi
+          python3 scripts/dispatch_gmb_previews.py $FLAGS
+
+      - name: Upload Preview Sites to GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: reports/
+
+  deploy-previews:
+    needs: build-and-stage
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

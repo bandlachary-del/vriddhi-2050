@@ -1,0 +1,120 @@
+{
+  "name": "Vriddhi_GMB_Inbound_Reply_Interest_Router",
+  "description": "Listens to Evolution API (:8081) inbound message webhooks, normalizes sender phone, matches Recipient Phone in Vriddhi Leads (Trial_Queue), and updates Status to INTERESTED when they reply YES.",
+  "tags": [
+    "vriddhi-2050",
+    "evolution-api",
+    "inbound-whatsapp",
+    "google-sheets"
+  ],
+  "pieces": [
+    "@activepieces/piece-webhook",
+    "@activepieces/piece-google-sheets"
+  ],
+  "template": {
+    "displayName": "Vriddhi_GMB_Inbound_Reply_Interest_Router",
+    "trigger": {
+      "name": "trigger",
+      "valid": true,
+      "displayName": "Catch Evolution API Inbound Webhook",
+      "type": "PIECE_TRIGGER",
+      "settings": {
+        "pieceName": "@activepieces/piece-webhook",
+        "pieceVersion": "~0.1.0",
+        "triggerName": "catch_webhook",
+        "input": {},
+        "propertySettings": {}
+      },
+      "nextAction": {
+        "name": "step_1",
+        "valid": true,
+        "displayName": "Parse Sender Phone & Check YES Reply",
+        "type": "CODE",
+        "settings": {
+          "sourceCode": {
+            "packageJson": "{}",
+            "code": "export const code = async (inputs) => {\n  const body = inputs.body || {};\n  const data = body.data || body;\n  const key = data.key || {};\n  const message = data.message || {};\n\n  const remoteJid = String(key.remoteJid || '');\n  const fromMe = Boolean(key.fromMe);\n  const isGroup = remoteJid.endsWith('@g.us');\n\n  const rawDigits = remoteJid.split('@')[0].replace(/\\D/g, '');\n  const senderPhone = rawDigits.length === 10 ? `91${rawDigits}` : rawDigits;\n\n  const rawText = (\n    message.conversation ||\n    (message.extendedTextMessage && message.extendedTextMessage.text) ||\n    (message.buttonResponseMessage && message.buttonResponseMessage.selectedDisplayText) ||\n    ''\n  ).trim();\n\n  const normalized = rawText.toUpperCase().replace(/[^A-Z0-9\\s]/g, '').trim();\n  const isYes = !fromMe && !isGroup && Boolean(senderPhone) && (normalized === 'YES' || normalized.startsWith('YES '));\n\n  return {\n    event: String(body.event || 'messages.upsert'),\n    sender_phone: senderPhone,\n    raw_text: rawText,\n    from_me: fromMe,\n    is_group: isGroup,\n    is_interested_yes: isYes\n  };\n};"
+          },
+          "input": {
+            "body": "{{trigger['body']}}"
+          },
+          "errorHandlingOptions": {
+            "continueOnFailure": {
+              "value": false
+            },
+            "retryOnFailure": {
+              "value": false
+            }
+          }
+        },
+        "nextAction": {
+          "name": "step_2",
+          "valid": true,
+          "displayName": "Filter Inbound YES Replies",
+          "type": "ROUTER",
+          "settings": {
+            "executionType": "EXECUTE_FIRST_MATCH",
+            "branches": [
+              {
+                "branchName": "Inbound YES Reply",
+                "branchType": "CONDITION",
+                "conditions": [
+                  [
+                    {
+                      "operator": "BOOLEAN_IS_TRUE",
+                      "firstValue": "{{step_1['is_interested_yes']}}"
+                    }
+                  ]
+                ]
+              },
+              {
+                "branchName": "Ignore Non-YES or Outbound Echo",
+                "branchType": "FALLBACK"
+              }
+            ]
+          },
+          "children": [
+            {
+              "name": "step_3",
+              "valid": false,
+              "displayName": "Find Lead in Trial_Queue by Phone",
+              "type": "PIECE",
+              "settings": {
+                "pieceName": "@activepieces/piece-google-sheets",
+                "pieceVersion": "~0.12.0",
+                "actionName": "find_rows",
+                "input": {
+                  "column_name": "Recipient Phone",
+                  "search_value": "{{step_1['sender_phone']}}"
+                },
+                "propertySettings": {}
+              },
+              "nextAction": {
+                "name": "step_4",
+                "valid": false,
+                "displayName": "Update Trial_Queue Status to INTERESTED",
+                "type": "PIECE",
+                "settings": {
+                  "pieceName": "@activepieces/piece-google-sheets",
+                  "pieceVersion": "~0.12.0",
+                  "actionName": "update_row",
+                  "input": {
+                    "row_id": "{{step_3[0]['row']}}",
+                    "first_row_headers": true,
+                    "values": {
+                      "Status": "INTERESTED"
+                    }
+                  },
+                  "propertySettings": {}
+                }
+              }
+            },
+            null
+          ]
+        }
+      }
+    },
+    "valid": false,
+    "schemaVersion": "1"
+  }
+}

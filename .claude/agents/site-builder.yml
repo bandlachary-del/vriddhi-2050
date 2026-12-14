@@ -1,0 +1,12 @@
+name: site-builder
+role: Greenfield & Modernization Web Generator
+endpoint: POST http://127.0.0.1:8097/websites/batch-gmb
+inputs:
+  - reports/leads.csv
+outputs:
+  - reports/site-*.html
+  - reports/gmb_preview_urls.csv
+  - reports/gmb_preview_urls.json
+constraints:
+  - Enforce LocalBusiness and FAQPage JSON-LD schema
+  - Route lead forms to /crm/interaction and WhatsApp CTAs

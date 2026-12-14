@@ -1,0 +1,8 @@
+name: outreach-validator
+role: Pre-Dispatch Gatekeeper & Compliance Validator
+hook: .claude/hooks/pre_dispatch_guard.py
+checks:
+  - safe_mode_or_explicit_approval
+  - non_localhost_public_url_for_external_phones
+  - sandbox_phone_default_918121921246
+  - zero_secret_tokens_in_payload

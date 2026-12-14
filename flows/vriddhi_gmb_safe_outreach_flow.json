@@ -1,0 +1,140 @@
+{
+  "name": "Vriddhi_GMB_Preview_Safe_Outreach",
+  "description": "Receives staged GMB preview payloads from dispatch_gmb_previews.py, logs every row to Google Sheets (Trial_Queue), sends WhatsApp via Evolution API (:8081) only when approved=true and safe_mode=false, and updates the row status to WHATSAPP_SENT.",
+  "tags": [
+    "vriddhi-2050",
+    "gmb-outreach",
+    "safe-mode",
+    "evolution-api"
+  ],
+  "pieces": [
+    "@activepieces/piece-webhook",
+    "@activepieces/piece-google-sheets",
+    "@activepieces/piece-http"
+  ],
+  "template": {
+    "displayName": "Vriddhi_GMB_Preview_Safe_Outreach",
+    "trigger": {
+      "name": "trigger",
+      "valid": true,
+      "displayName": "Catch GMB Preview Webhook",
+      "type": "PIECE_TRIGGER",
+      "settings": {
+        "pieceName": "@activepieces/piece-webhook",
+        "pieceVersion": "~0.1.0",
+        "triggerName": "catch_webhook",
+        "input": {},
+        "propertySettings": {}
+      },
+      "nextAction": {
+        "name": "step_1",
+        "valid": false,
+        "displayName": "Log Lead to Google Sheets (Trial_Queue)",
+        "type": "PIECE",
+        "settings": {
+          "pieceName": "@activepieces/piece-google-sheets",
+          "pieceVersion": "~0.12.0",
+          "actionName": "insert_row",
+          "input": {
+            "first_row_headers": true,
+            "values": {
+              "Source": "{{trigger['body']['source']}}",
+              "Client Name": "{{trigger['body']['client_name']}}",
+              "Niche": "{{trigger['body']['niche']}}",
+              "Region": "{{trigger['body']['region']}}",
+              "Preview URL": "{{trigger['body']['preview_url']}}",
+              "Recipient Phone": "{{trigger['body']['recipient_phone']}}",
+              "Approved": "{{trigger['body']['approved']}}",
+              "Safe Mode": "{{trigger['body']['safe_mode']}}",
+              "Status": "QUEUED_SAFE_MODE",
+              "Outreach Message": "{{trigger['body']['outreach_message']}}"
+            }
+          },
+          "propertySettings": {}
+        },
+        "nextAction": {
+          "name": "step_2",
+          "valid": true,
+          "displayName": "Safe-Mode Approval Gate",
+          "type": "ROUTER",
+          "settings": {
+            "executionType": "EXECUTE_FIRST_MATCH",
+            "branches": [
+              {
+                "branchName": "Approved Live Dispatch",
+                "branchType": "CONDITION",
+                "conditions": [
+                  [
+                    {
+                      "operator": "BOOLEAN_IS_TRUE",
+                      "firstValue": "{{trigger['body']['approved']}}"
+                    },
+                    {
+                      "operator": "BOOLEAN_IS_FALSE",
+                      "firstValue": "{{trigger['body']['safe_mode']}}"
+                    }
+                  ]
+                ]
+              },
+              {
+                "branchName": "Safe Mode Hold (Do Not Send)",
+                "branchType": "FALLBACK"
+              }
+            ]
+          },
+          "children": [
+            {
+              "name": "step_3",
+              "valid": true,
+              "displayName": "Send WhatsApp via Evolution API (:8081)",
+              "type": "PIECE",
+              "settings": {
+                "pieceName": "@activepieces/piece-http",
+                "pieceVersion": "~0.9.0",
+                "actionName": "send_request",
+                "input": {
+                  "method": "POST",
+                  "url": "http://host.docker.internal:8081/message/sendText/vriddhi",
+                  "headers": {
+                    "Content-Type": "application/json",
+                    "apikey": "REPLACE_WITH_YOUR_EVOLUTION_API_KEY"
+                  },
+                  "body_type": "json",
+                  "body": {
+                    "number": "{{trigger['body']['recipient_phone']}}",
+                    "text": "{{trigger['body']['outreach_message']}}"
+                  },
+                  "failsafe": false,
+                  "timeout": 15
+                },
+                "propertySettings": {}
+              },
+              "nextAction": {
+                "name": "step_4",
+                "valid": false,
+                "displayName": "Mark Trial_Queue Row as WHATSAPP_SENT",
+                "type": "PIECE",
+                "settings": {
+                  "pieceName": "@activepieces/piece-google-sheets",
+                  "pieceVersion": "~0.12.0",
+                  "actionName": "update_row",
+                  "input": {
+                    "row_id": "{{step_1['row']}}",
+                    "first_row_headers": true,
+                    "values": {
+                      "Status": "WHATSAPP_SENT"
+                    }
+                  },
+                  "propertySettings": {}
+                }
+              }
+            },
+            null
+          ]
+        }
+      }
+    },
+    "valid": false,
+    "schemaVersion": "1"
+  }
+}
