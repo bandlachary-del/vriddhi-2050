@@ -1,0 +1,27 @@
+{
+  "tenant_slug": "radiant_by_science_clinic",
+  "client_name": "Radiant by Science Clinic",
+  "model": "B2C",
+  "vertical": "Healthcare & Aesthetics",
+  "country": "India",
+  "region": "Hyderabad",
+  "website": "https://radiantbyscience.com",
+  "services_enabled": [
+    "lead_scraping_enrichment",
+    "seo_aeo_geo_audit",
+    "pain_point_gap_triage",
+    "web_funnel_and_schema_pack",
+    "safe_mode_multichannel_outreach",
+    "standardized_quality_report",
+    "standardized_client_invoice"
+  ],
+  "billing_defaults": {
+    "currency": "INR",
+    "setup_fee": 15000,
+    "retainer": 25000,
+    "tax_pct": 18.0
+  },
+  "safe_mode": true,
+  "sandbox_phone": "918121921246",
+  "updated_at": "2026-12-17T13:40:33.193673+00:00"
+}

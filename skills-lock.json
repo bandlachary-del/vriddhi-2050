@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "chatbot-marketer": {
+      "commit": "0101241a67839a482b38435fa5eb420551de5859",
+      "computedHash": "64b80b58bce6b36302943bf9d492c7fb72408d368abbbf87d1b462258726236a",
+      "skillPath": "skills/chatbot-marketer/SKILL.md",
+      "source": "aicodedecode/awesome-muse-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

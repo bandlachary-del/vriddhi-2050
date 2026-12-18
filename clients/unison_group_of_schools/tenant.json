@@ -1,0 +1,27 @@
+{
+  "tenant_slug": "unison_group_of_schools",
+  "client_name": "Unison Group of Schools",
+  "model": "B2C",
+  "vertical": "Education & EdTech",
+  "country": "India",
+  "region": "Amberpet & Chandrayan Gutta, Hyderabad",
+  "website": "https://unisonschool.in",
+  "services_enabled": [
+    "lead_scraping_enrichment",
+    "seo_aeo_geo_audit",
+    "pain_point_gap_triage",
+    "web_funnel_and_schema_pack",
+    "safe_mode_multichannel_outreach",
+    "standardized_quality_report",
+    "standardized_client_invoice"
+  ],
+  "billing_defaults": {
+    "currency": "INR",
+    "setup_fee": 15000,
+    "retainer": 25000,
+    "tax_pct": 18.0
+  },
+  "safe_mode": true,
+  "sandbox_phone": "918121921246",
+  "updated_at": "2026-12-17T13:40:34.087240+00:00"
+}

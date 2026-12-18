@@ -1,0 +1,22 @@
+{
+  "models": ["B2B", "B2C", "D2C", "C2C"],
+  "verticals": [
+    "Healthcare & Aesthetics",
+    "Education & EdTech",
+    "Real Estate & PropTech",
+    "E-Commerce & D2C Brands",
+    "Legal, Tax & Financial Services",
+    "Hospitality, Travel & Food",
+    "Home Services, Automotive & Local Trades",
+    "B2B SaaS, IT & Agencies",
+    "Marketplaces & P2P Platforms"
+  ],
+  "regions": {
+    "India": {"currency": "INR", "tax_pct": 18.0},
+    "UAE_GCC": {"currency": "AED", "tax_pct": 5.0},
+    "USA_Canada": {"currency": "USD", "tax_pct": 0.0},
+    "UK_Europe": {"currency": "GBP", "tax_pct": 20.0},
+    "APAC": {"currency": "SGD", "tax_pct": 9.0},
+    "LATAM_Africa": {"currency": "USD", "tax_pct": 0.0}
+  }
+}

@@ -5,3 +5,8 @@ __pycache__/
 .env.*
 .claude/settings.local.json
 *.bak*
+logs/
+node_modules/
+apps/*/node_modules/
+.next/
+apps/*/.next/

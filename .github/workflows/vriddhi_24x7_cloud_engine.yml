@@ -1,0 +1,50 @@
+name: Vriddhi 2050 - 24/7 Multi-Tenant Engine
+
+on:
+  schedule:
+    # Runs every day at 02:30 UTC (08:00 AM IST)
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+    inputs:
+      limit_clients:
+        description: 'Max clients to process (leave blank for all)'
+        required: false
+        default: ''
+
+jobs:
+  run-vriddhi-engine:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install --quiet certifi
+
+      - name: Run Multi-Tenant Audit, Leakage Report, Invoice & Activepieces Dispatch
+        env:
+          ACTIVEPIECES_GMB_WEBHOOK: ${{ secrets.ACTIVEPIECES_GMB_WEBHOOK }}
+          SAFE_MODE: 'true'
+          VRIDDHI_SANDBOX_PHONE: '918121921246'
+        run: |
+          if [ -n "${{ github.event.inputs.limit_clients }}" ]; then
+            python3 scripts/vriddhi_multi_tenant_engine.py "${{ github.event.inputs.limit_clients }}"
+          else
+            python3 scripts/vriddhi_multi_tenant_engine.py
+          fi
+
+      - name: Commit updated reports, invoices & tenant ledgers
+        run: |
+          git config user.name "vriddhi-2050-bot"
+          git config user.email "bot@vriddhi2050.local"
+          git add reports/ invoices/ clients/ data/ || true
+          git diff --staged --quiet || git commit -m "chore(vriddhi): automated 24/7 audit, report & invoice run"
+          git push
