@@ -1,0 +1,27 @@
+{
+  "tenant_slug": "akt_real_estate",
+  "client_name": "AKT Real Estate",
+  "model": "B2B",
+  "vertical": "Real Estate & PropTech",
+  "country": "UAE_GCC",
+  "region": "Business Bay, Dubai, UAE",
+  "website": "https://www.aktrealestate.ae/en",
+  "services_enabled": [
+    "lead_scraping_enrichment",
+    "seo_aeo_geo_audit",
+    "pain_point_gap_triage",
+    "web_funnel_and_schema_pack",
+    "safe_mode_multichannel_outreach",
+    "standardized_quality_report",
+    "standardized_client_invoice"
+  ],
+  "billing_defaults": {
+    "currency": "AED",
+    "setup_fee": 3500,
+    "retainer": 5500,
+    "tax_pct": 5.0
+  },
+  "safe_mode": true,
+  "sandbox_phone": "918121921246",
+  "updated_at": "2026-12-19T08:15:21.057172+00:00"
+}

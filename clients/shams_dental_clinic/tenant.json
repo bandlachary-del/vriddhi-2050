@@ -1,0 +1,27 @@
+{
+  "tenant_slug": "shams_dental_clinic",
+  "client_name": "Shams Dental Clinic",
+  "model": "B2C",
+  "vertical": "Dental Clinic Dubai | GAP_GEO_ENTITY_SCHEMA",
+  "country": "UAE_GCC",
+  "region": "Jumeirah 1, Dubai, UAE",
+  "website": "",
+  "services_enabled": [
+    "lead_scraping_enrichment",
+    "seo_aeo_geo_audit",
+    "pain_point_gap_triage",
+    "web_funnel_and_schema_pack",
+    "safe_mode_multichannel_outreach",
+    "standardized_quality_report",
+    "standardized_client_invoice"
+  ],
+  "billing_defaults": {
+    "currency": "AED",
+    "setup_fee": 3500,
+    "retainer": 5500,
+    "tax_pct": 5.0
+  },
+  "safe_mode": true,
+  "sandbox_phone": "918121921246",
+  "updated_at": "2026-12-19T08:15:42.872235+00:00"
+}

@@ -1,0 +1,27 @@
+{
+  "tenant_slug": "advanced_dentistry_lewisville",
+  "client_name": "Advanced Dentistry Lewisville",
+  "model": "B2C",
+  "vertical": "Dental Clinics USA | GAP_24_7_BOOKING_FOLLOWUP",
+  "country": "UAE_GCC",
+  "region": "Lewisville, TX, USA",
+  "website": "",
+  "services_enabled": [
+    "lead_scraping_enrichment",
+    "seo_aeo_geo_audit",
+    "pain_point_gap_triage",
+    "web_funnel_and_schema_pack",
+    "safe_mode_multichannel_outreach",
+    "standardized_quality_report",
+    "standardized_client_invoice"
+  ],
+  "billing_defaults": {
+    "currency": "AED",
+    "setup_fee": 3500,
+    "retainer": 5500,
+    "tax_pct": 5.0
+  },
+  "safe_mode": true,
+  "sandbox_phone": "918121921246",
+  "updated_at": "2026-12-19T08:15:43.539579+00:00"
+}

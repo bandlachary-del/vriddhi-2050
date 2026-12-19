@@ -1,0 +1,27 @@
+{
+  "tenant_slug": "valera_living_real_estate",
+  "client_name": "Valera Living Real Estate",
+  "model": "B2B",
+  "vertical": "Real Estate & PropTech",
+  "country": "UAE_GCC",
+  "region": "Dubai, UAE (DLD Office 55040)",
+  "website": "https://dubailand.gov.ae",
+  "services_enabled": [
+    "lead_scraping_enrichment",
+    "seo_aeo_geo_audit",
+    "pain_point_gap_triage",
+    "web_funnel_and_schema_pack",
+    "safe_mode_multichannel_outreach",
+    "standardized_quality_report",
+    "standardized_client_invoice"
+  ],
+  "billing_defaults": {
+    "currency": "AED",
+    "setup_fee": 3500,
+    "retainer": 5500,
+    "tax_pct": 5.0
+  },
+  "safe_mode": true,
+  "sandbox_phone": "918121921246",
+  "updated_at": "2026-12-19T08:15:23.115177+00:00"
+}

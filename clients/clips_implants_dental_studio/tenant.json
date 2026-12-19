@@ -1,0 +1,27 @@
+{
+  "tenant_slug": "clips_implants_dental_studio",
+  "client_name": "Clips & Implants Dental Studio",
+  "model": "B2C",
+  "vertical": "Healthcare & Aesthetics",
+  "country": "India",
+  "region": "Manikonda, Hyderabad, India",
+  "website": "https://www.practo.com/hyderabad/clinics/pediatric-dental-clinics",
+  "services_enabled": [
+    "lead_scraping_enrichment",
+    "seo_aeo_geo_audit",
+    "pain_point_gap_triage",
+    "web_funnel_and_schema_pack",
+    "safe_mode_multichannel_outreach",
+    "standardized_quality_report",
+    "standardized_client_invoice"
+  ],
+  "billing_defaults": {
+    "currency": "INR",
+    "setup_fee": 15000,
+    "retainer": 25000,
+    "tax_pct": 18.0
+  },
+  "safe_mode": true,
+  "sandbox_phone": "918121921246",
+  "updated_at": "2026-12-19T08:15:29.058727+00:00"
+}

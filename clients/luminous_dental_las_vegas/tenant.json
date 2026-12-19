@@ -1,0 +1,27 @@
+{
+  "tenant_slug": "luminous_dental_las_vegas",
+  "client_name": "Luminous Dental Las Vegas",
+  "model": "B2C",
+  "vertical": "Dental Clinics USA | GAP_INSURANCE_LEAD_FUNNEL",
+  "country": "UAE_GCC",
+  "region": "Las Vegas, NV, USA",
+  "website": "",
+  "services_enabled": [
+    "lead_scraping_enrichment",
+    "seo_aeo_geo_audit",
+    "pain_point_gap_triage",
+    "web_funnel_and_schema_pack",
+    "safe_mode_multichannel_outreach",
+    "standardized_quality_report",
+    "standardized_client_invoice"
+  ],
+  "billing_defaults": {
+    "currency": "AED",
+    "setup_fee": 3500,
+    "retainer": 5500,
+    "tax_pct": 5.0
+  },
+  "safe_mode": true,
+  "sandbox_phone": "918121921246",
+  "updated_at": "2026-12-19T08:15:44.895480+00:00"
+}

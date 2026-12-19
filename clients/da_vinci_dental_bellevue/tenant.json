@@ -1,0 +1,27 @@
+{
+  "tenant_slug": "da_vinci_dental_bellevue",
+  "client_name": "Da Vinci Dental Bellevue",
+  "model": "B2C",
+  "vertical": "Dental Clinics USA | GAP_AEO_FAQ_VENEERS",
+  "country": "UAE_GCC",
+  "region": "Bellevue, WA, USA",
+  "website": "",
+  "services_enabled": [
+    "lead_scraping_enrichment",
+    "seo_aeo_geo_audit",
+    "pain_point_gap_triage",
+    "web_funnel_and_schema_pack",
+    "safe_mode_multichannel_outreach",
+    "standardized_quality_report",
+    "standardized_client_invoice"
+  ],
+  "billing_defaults": {
+    "currency": "AED",
+    "setup_fee": 3500,
+    "retainer": 5500,
+    "tax_pct": 5.0
+  },
+  "safe_mode": true,
+  "sandbox_phone": "918121921246",
+  "updated_at": "2026-12-19T08:15:44.196306+00:00"
+}
