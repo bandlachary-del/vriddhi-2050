@@ -10,3 +10,4 @@ node_modules/
 apps/*/node_modules/
 .next/
 apps/*/.next/
+audit_out/
