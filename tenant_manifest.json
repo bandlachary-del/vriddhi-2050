@@ -1,0 +1,73 @@
+{
+  "schema_version": "2026.1",
+  "agency": {
+    "brand": "Vriddhi 2050",
+    "partner": "zavianglobal.com",
+    "safe_mode": true,
+    "safe_mode_whatsapp": "918121921246",
+    "safe_mode_email": "bandlachary@gmail.com"
+  },
+  "regions": {
+    "India": {
+      "currency": "INR",
+      "tax_label": "18% GST",
+      "tax_rate": 0.18,
+      "primary_channels": ["whatsapp", "google_maps", "instagram_reels", "linkedin", "email"],
+      "compliance": ["DPDP_consent", "DND_suppression", "neutral_review_asks"]
+    },
+    "UAE_GCC": {
+      "currency": "AED",
+      "tax_label": "5% VAT",
+      "tax_rate": 0.05,
+      "primary_channels": ["whatsapp", "linkedin", "instagram", "google_maps", "email"],
+      "compliance": ["TDRA_opt_in", "bilingual_optional", "neutral_review_asks"]
+    },
+    "USA_Canada": {
+      "currency": "USD",
+      "tax_label": "0% Tax",
+      "tax_rate": 0.0,
+      "primary_channels": ["search_aeo", "linkedin", "email", "reddit", "sms_opt_in"],
+      "compliance": ["CAN_SPAM", "TCPA_consent", "neutral_review_asks"]
+    },
+    "UK_Europe": {
+      "currency": "GBP",
+      "tax_label": "20% VAT",
+      "tax_rate": 0.20,
+      "primary_channels": ["linkedin", "search_aeo", "email", "google_maps"],
+      "compliance": ["GDPR_lawful_basis", "opt_out_headers", "neutral_review_asks"]
+    }
+  },
+  "vertical_guardrails": {
+    "Healthcare & Aesthetics": {
+      "forbidden_claims": ["guaranteed cure", "100% permanent", "fake AggregateRating"],
+      "required_schema": ["MedicalClinic", "Physician", "PostalAddress"],
+      "funnel_priority": ["LEAK-05", "LEAK-06", "LEAK-SXO", "LEAK-AIO"]
+    },
+    "Education & EdTech": {
+      "forbidden_claims": ["guaranteed rank", "100% placement"],
+      "required_schema": ["EducationalOrganization", "Course", "PostalAddress"],
+      "funnel_priority": ["LEAK-01", "LEAK-05", "LEAK-SXO", "LEAK-AIO"]
+    },
+    "Real Estate & PropTech": {
+      "forbidden_claims": ["guaranteed ROI", "unverified RERA number"],
+      "required_schema": ["RealEstateAgent", "LocalBusiness", "PostalAddress"],
+      "funnel_priority": ["LEAK-05", "LEAK-06", "LEAK-SXO", "LEAK-TECH"]
+    },
+    "B2B SaaS, IT & Agencies": {
+      "forbidden_claims": ["unverified uptime SLA", "unsubstantiated benchmark"],
+      "required_schema": ["Organization", "SoftwareApplication", "FAQPage"],
+      "funnel_priority": ["LEAK-06", "LEAK-AIO", "LEAK-TECH", "LEAK-SXO"]
+    },
+    "Retail, D2C & Hospitality": {
+      "forbidden_claims": ["incentivized reviews", "fake scarcity"],
+      "required_schema": ["LocalBusiness", "Product", "PostalAddress"],
+      "funnel_priority": ["LEAK-03", "LEAK-05", "LEAK-SXO", "LEAK-AIO"]
+    }
+  },
+  "outreach_sequence": {
+    "step_1": { "day": 0, "channels": ["email", "whatsapp"], "action": "send_scorecard_pdf_and_top_3_leaks" },
+    "step_2": { "day": 2, "channels": ["whatsapp", "voice_consented"], "action": "diagnostic_nudge_and_slot_offer" },
+    "step_3": { "trigger": "scorecard_accepted", "action": "book_1to1_vriddhi_md_appointment" },
+    "post_md": { "action": "send_rate_card_sop_and_monthly_agreement" }
+  }
+}
