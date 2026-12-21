@@ -11,3 +11,9 @@ apps/*/node_modules/
 .next/
 apps/*/.next/
 audit_out/
+reports/
+yuvaedu/
+dos_donts_report.html
+dos_donts_report.pdf
+xray_audit_report.json
+infra/db/*.sqlite3*
