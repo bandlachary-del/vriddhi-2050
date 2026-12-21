@@ -1,0 +1,11 @@
+{
+  "tenant": "vriddhi_2050",
+  "partner": "zavianglobal.com",
+  "date": "2026-12-21",
+  "safe_mode": true,
+  "region_tax": "INR + 18% GST",
+  "inbound": { "leads": 0, "bookings": 0, "replies": 0 },
+  "outbound": { "queued": 0, "sent": 0, "blocked_by_safe_mode": 0 },
+  "anomalies": ["LEAK-04", "missing_canonical"],
+  "approvals_needed": ["WO-2026-AFEH-001 sign-off", "live_send_toggle"]
+}
