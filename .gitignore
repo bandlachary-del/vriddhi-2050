@@ -17,3 +17,13 @@ dos_donts_report.html
 dos_donts_report.pdf
 xray_audit_report.json
 infra/db/*.sqlite3*
+.DS_Store
+*.db
+*.db-shm
+*.db-wal
+logs/
+runs/
+clients/
+data/
+config.env
+.venv/
